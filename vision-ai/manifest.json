@@ -1,0 +1,40 @@
+{
+    "manifest_version": 3,
+    "name": "Nova AI - Web Page AI Powered Audio Reader",
+    "version": "0.0.1",
+    "description": "Read and explain web pages aloud with summarization",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "http://localhost:*/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/favicon.ico",
+            "48": "icons/favicon.ico",
+            "128": "icons/favicon.ico"
+        }
+    },
+    "icons": {
+        "16": "icons/favicon.ico",
+        "48": "icons/favicon.ico",
+        "128": "icons/favicon.ico"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ]
+}
